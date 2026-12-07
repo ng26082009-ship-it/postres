@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -6,7 +7,7 @@
     <title>Dulce Encanto | Haute Pâtisserie & Repostería de Autor</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond (Lujo Editorial) & Plus Jakarta Sans (Moderna y limpia) -->
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +37,6 @@
         }
     </script>
     <style>
-        /* Animaciones sutiles de lujo */
         @keyframes fadeInScale {
             from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -44,7 +44,6 @@
         .animate-modal {
             animation: fadeInScale 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Barra de desplazamiento personalizada */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #FAF7F2; }
         ::-webkit-scrollbar-thumb { background: #D6CCC2; border-radius: 9999px; }
@@ -57,421 +56,88 @@
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
     <!-- ===================================================================== -->
-    <!-- BARRA SUPERIOR DE ANUNCIOS PROMOCIONALES                              -->
+    <!-- MODAL 1: VISTA DE PRODUCTO ULTRA DETALLADA (5 FOTOS + TABS + EXTRAS)  -->
     <!-- ===================================================================== -->
-    <div class="bg-cocoa text-cream text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-goldLight"></i>
-        <span>Usa el código <strong class="text-goldLight underline cursor-pointer" onclick="copyPromoCode('DULCE15')" title="Clic para copiar">DULCE15</strong> para obtener 15% de descuento en tu primera orden • Envío refrigerado GRATIS desde $650 MXN</span>
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-cocoa/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-5xl w-full overflow-hidden shadow-2xl animate-modal my-auto border border-stone-200">
+            <div id="detail-modal-content"></div>
+        </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- BARRA DE NAVEGACIÓN PRINCIPAL (HEADER GLASSMORPHISM)                  -->
+    <!-- MODAL LIGHTBOX: VISOR AMPLIADO DE GALERÍA DEL ATELIER                 -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-xl border-b border-stone-200/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                
-                <!-- Logotipo SVG de Alta Pastelería -->
-                <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
-                    <div class="relative w-12 h-12 bg-gradient-to-tr from-cocoa via-berryDark to-berry rounded-2xl flex items-center justify-center shadow-lg shadow-berry/20 group-hover:scale-105 transition-transform duration-300 border border-goldLight/30">
-                        <svg class="w-7 h-7 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2a3 3 0 0 0-3 3c0 .6.2 1.1.5 1.5C7.5 7 6 8.8 6 11c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2c0-2.2-1.5-4-3.5-4.5.3-.4.5-.9.5-1.5a3 3 0 0 0-3-3Z"/>
-                            <path d="M7 13l1.5 8h7L17 13"/>
-                            <path d="M10 13v8"/>
-                            <path d="M14 13v8"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-cocoa block leading-none">Dulce Encanto</span>
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-bold mt-0.5 block">Haute Pâtisserie</span>
-                    </div>
-                </a>
-
-                <!-- Hipervínculos de Navegación (Escritorio) -->
-                <nav class="hidden lg:flex items-center space-x-8">
-                    <a href="#inicio" class="text-sm font-medium text-cocoa hover:text-berry transition-colors">Inicio</a>
-                    <a href="#catalogo" class="text-sm font-medium text-cocoa hover:text-berry transition-colors">Colección</a>
-                    <a href="#experiencia" class="text-sm font-medium text-cocoa hover:text-berry transition-colors">Savoir-Faire</a>
-                    <a href="#testimonios" class="text-sm font-medium text-cocoa hover:text-berry transition-colors">Reseñas</a>
-                    <a href="#contacto" class="text-sm font-medium text-cocoa hover:text-berry transition-colors">Boutique y Enlaces</a>
-                </nav>
-
-                <!-- Acciones de Usuario: Favoritos, Perfil y Carrito -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Botón Lista de Deseos (Favoritos) -->
-                    <button onclick="openModal('wishlist-modal')" class="relative p-2.5 rounded-full bg-white border border-stone-200 text-cocoa hover:border-berry hover:text-berry transition-all shadow-sm" title="Mis Favoritos">
-                        <i data-lucide="heart" class="w-4 h-4"></i>
-                        <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 bg-cocoa text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-                    </button>
-
-                    <!-- Botón Iniciar Sesión / Perfil -->
-                    <button id="btn-auth-modal" onclick="openModal('auth-modal')" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-stone-200 text-xs sm:text-sm font-semibold text-cocoa hover:border-berry transition-all shadow-sm">
-                        <i data-lucide="user" class="w-4 h-4 text-berry"></i>
-                        <span id="user-display-name" class="hidden sm:inline">Acceso VIP</span>
-                    </button>
-
-                    <!-- Botón Carrito de Compras -->
-                    <button onclick="openModal('cart-modal')" class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-berry text-white hover:bg-berryDark transition-all shadow-md shadow-berry/20">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        <span class="hidden md:inline text-xs font-semibold">Bolsa</span>
-                        <span id="cart-badge" class="bg-goldLight text-cocoa text-xs font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
-                    </button>
-
-                    <!-- Botón Menú Móvil -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-white border border-stone-200 text-cocoa">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-cocoa/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal relative">
+            <button onclick="closeModal('lightbox-modal')" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-cocoa flex items-center justify-center shadow-md hover:bg-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="lightbox-content"></div>
         </div>
-
-        <!-- Menú Desplegable Móvil -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-5 space-y-2 shadow-xl">
-            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-cocoa hover:bg-sand">Inicio</a>
-            <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-cocoa hover:bg-sand">Colección de Postres</a>
-            <a href="#experiencia" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-cocoa hover:bg-sand">Ingredientes y Savoir-Faire</a>
-            <a href="#testimonios" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-cocoa hover:bg-sand">Reseñas de Clientes</a>
-            <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-cocoa hover:bg-sand">Boutique y Enlaces</a>
-        </div>
-    </header>
+    </div>
 
     <!-- ===================================================================== -->
-    <!-- SECCIÓN HERO EDITORIAL                                                -->
+    <!-- MODAL EXPANDIBLE: CATÁLOGO DE EVENTOS, BODAS Y MESAS DE POSTRES       -->
     <!-- ===================================================================== -->
-    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-28 bg-gradient-to-br from-sand/70 via-cream to-rosePastel/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Columna Izquierda: Narrativa de Lujo -->
-                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-amber-200/80 shadow-sm text-xs font-bold text-gold uppercase tracking-widest">
-                        <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-                        <span>Alta Pastelería Artesanal • Edición 2026</span>
-                    </div>
-                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-cocoa leading-[1.08]">
-                        Donde el cacao belga y la <span class="text-berry italic">alta técnica</span> se encuentran.
-                    </h1>
-                    <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Cada creación se hornea bajo pedido con ingredientes de origen certificado: mantequilla francesa AOP, vainilla orgánica de Papantla y fruta fresca seleccionada a mano. Personaliza tu postre con dedicatorias en chocolate.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-3">
-                        <a href="#catalogo" class="px-8 py-4 rounded-2xl bg-cocoa text-cream font-semibold text-sm hover:bg-berry transition-all shadow-xl shadow-cocoa/15 flex items-center justify-center gap-2.5">
-                            <span>Descubrir la Colección</span>
-                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#experiencia" class="px-8 py-4 rounded-2xl bg-white text-cocoa border border-stone-300 font-semibold text-sm hover:border-cocoa transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-berry"></i>
-                            <span>Garantía de Frescura</span>
-                        </a>
-                    </div>
-
-                    <!-- Métricas de Confianza -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-md mx-auto lg:mx-0">
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">100%</p>
-                            <p class="text-xs text-stone-500">Ingredientes Naturales</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">4.9 ★</p>
-                            <p class="text-xs text-stone-500">+2,400 Clientes Felices</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">4 °C</p>
-                            <p class="text-xs text-stone-500">Cadena de Frío Activa</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Columna Derecha: Composición Visual -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white aspect-[4/3]">
-                        <img 
-                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" 
-                            alt="Pastel de Autor Dulce Encanto" 
-                            onerror="this.src='https://placehold.co/900x700/FAF7F2/881337?text=Dulce+Encanto+Haute+Patisserie'"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5 flex justify-between items-end text-white">
-                            <div>
-                                <span class="text-xs uppercase tracking-widest text-amber-200 font-semibold">Creación Insignia</span>
-                                <p class="font-serif text-2xl font-bold">Entremet de Chocolate 70% & Frambuesa</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta Flotante de Personalización -->
-                    <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-stone-100 absolute -bottom-6 -left-6 max-w-xs">
-                        <div class="w-11 h-11 rounded-xl bg-rosePastel text-berry flex items-center justify-center shrink-0">
-                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-cocoa text-xs">Personalización Sin Costo</p>
-                            <p class="text-[11px] text-stone-500 leading-tight mt-0.5">Incluye placa de chocolate con tu mensaje especial.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- CATÁLOGO CON BUSCADOR EN TIEMPO REAL Y FILTROS                        -->
-    <!-- ===================================================================== -->
-    <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div class="space-y-2 max-w-2xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Menú de Temporada</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-cocoa">Nuestra Colección Artesanal</h2>
-                <p class="text-sm sm:text-base text-stone-600">
-                    Haz clic en cualquier postre para inspeccionar su ficha técnica explícita, tabla de alérgenos y añadir una dedicatoria personalizada.
-                </p>
-            </div>
-
-            <!-- Barra de Búsqueda Instantánea -->
-            <div class="relative w-full md:w-80">
-                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                <input 
-                    type="text" 
-                    id="search-input" 
-                    oninput="handleSearchAndFilter()" 
-                    placeholder="Buscar por sabor, ingrediente..." 
-                    class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-berry shadow-sm"
-                >
-            </div>
-        </div>
-
-        <!-- Filtros por Categoría -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-stone-200/80">
-            <div class="flex flex-wrap gap-2" id="category-filters">
-                <button onclick="setCategory('todos', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cocoa text-white transition-all shadow-sm">Todos (6)</button>
-                <button onclick="setCategory('pasteles', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-cocoa border border-stone-200 hover:border-cocoa transition-all">Pasteles de Autor</button>
-                <button onclick="setCategory('tartas', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-cocoa border border-stone-200 hover:border-cocoa transition-all">Tartas y Pays</button>
-                <button onclick="setCategory('individuales', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-cocoa border border-stone-200 hover:border-cocoa transition-all">Petits Gâteaux</button>
-            </div>
-
-            <!-- Ordenamiento -->
-            <div class="flex items-center gap-2 text-xs">
-                <span class="text-stone-500 font-medium">Ordenar por:</span>
-                <select id="sort-select" onchange="handleSearchAndFilter()" class="bg-white border border-stone-200 rounded-xl px-3 py-2 font-semibold text-cocoa focus:outline-none focus:border-berry">
-                    <option value="featured">Destacados</option>
-                    <option value="price-asc">Precio: Menor a Mayor</option>
-                    <option value="price-desc">Precio: Mayor a Menor</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- Cuadrícula de Productos -->
-        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Renderizado dinámico -->
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECCIÓN SAVOIR-FAIRE: TRANSPARENCIA EXPLÍCITA DE INGREDIENTES         -->
-    <!-- ===================================================================== -->
-    <section id="experiencia" class="py-20 bg-white border-y border-stone-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Transparencia y Calidad</span>
-                    <h2 class="font-serif text-4xl font-bold text-cocoa leading-tight">Compromiso absoluto con la pureza de cada receta.</h2>
-                    <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                        En <strong>Dulce Encanto</strong> rechazamos las premezclas industriales, grasas hidrogenadas y colorantes artificiales. Documentamos cada ingrediente y alérgeno de forma explícita para tu tranquilidad.
-                    </p>
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-9 h-9 rounded-xl bg-sand text-berry flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-cocoa">Cacao de Trazabilidad Única</h4>
-                                <p class="text-xs text-stone-500 mt-0.5">Utilizamos cobertura de chocolate belga e impulsamos cacao fino de aroma mexicano.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-9 h-9 rounded-xl bg-sand text-berry flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="thermometer-snowflake" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-cocoa">Logística Refrigerada Especializada</h4>
-                                <p class="text-xs text-stone-500 mt-0.5">Tus pasteles viajan en cajas térmicas rígidas a 4 °C hasta la puerta de tu evento.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tabla Comparativa / Estándares -->
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="p-7 rounded-3xl bg-cream border border-stone-200/80 space-y-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0% Artificial</span>
-                        <h3 class="font-serif text-2xl font-bold text-cocoa">Lácteos y Huevo Orgánico</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">
-                            Crema para batir con 35% de materia grasa láctea pura y huevo de gallinas libres de jaula. Sin cremas vegetales hidrogenadas.
-                        </p>
-                    </div>
-                    <div class="p-7 rounded-3xl bg-cream border border-stone-200/80 space-y-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Etiquetado Claro</span>
-                        <h3 class="font-serif text-2xl font-bold text-cocoa">Protocolo de Alérgenos</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">
-                            Cada postre detalla presencia de gluten, lactosa o nueces, además de información calórica estimada por porción.
-                        </p>
-                    </div>
-                    <div class="p-7 rounded-3xl bg-cream border border-stone-200/80 space-y-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-rosePastel text-berry text-[11px] font-bold">A Medida</span>
-                        <h3 class="font-serif text-2xl font-bold text-cocoa">Dedicatorias Caligráficas</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">
-                            Nuestros maestros chocolateros escriben a mano tu mensaje sobre medallones de chocolate blanco o amargo.
-                        </p>
-                    </div>
-                    <div class="p-7 rounded-3xl bg-cocoa text-cream space-y-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-goldLight text-cocoa text-[11px] font-bold">Club VIP</span>
-                        <h3 class="font-serif text-2xl font-bold text-white">Recompensas Dulce Encanto</h3>
-                        <p class="text-xs text-stone-300 leading-relaxed">
-                            Inicia sesión para guardar tu historial de pedidos, descargar comprobantes y recibir envíos preferenciales.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECCIÓN DE RESEÑAS VERIFICADAS                                        -->
-    <!-- ===================================================================== -->
-    <section id="testimonios" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Experiencias Reales</span>
-            <h2 class="font-serif text-4xl font-bold text-cocoa">Lo que dicen nuestros clientes</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
-                <div class="flex text-goldLight gap-1">
-                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                </div>
-                <p class="text-sm text-stone-600 italic">"El Pastel Selva Negra es espectacular. Se nota de inmediato que la crema es natural y no empalaga nada. La dedicatoria en chocolate llegó intacta."</p>
-                <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
-                    <span class="font-bold text-xs text-cocoa">Mariana Villalobos</span>
-                    <span class="text-[11px] text-emerald-700 font-semibold">Compra Verificada</span>
-                </div>
-            </div>
-            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
-                <div class="flex text-goldLight gap-1">
-                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                </div>
-                <p class="text-sm text-stone-600 italic">"Me encanta que tengan la ficha técnica con todos los ingredientes y alérgenos. Pedí el Cheesecake Vasco porque es libre de gluten y fue un éxito total."</p>
-                <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
-                    <span class="font-bold text-xs text-cocoa">Carlos Mendoza R.</span>
-                    <span class="text-[11px] text-emerald-700 font-semibold">Compra Verificada</span>
-                </div>
-            </div>
-            <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
-                <div class="flex text-goldLight gap-1">
-                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                </div>
-                <p class="text-sm text-stone-600 italic">"El proceso de pago con transferencia fue rapidísimo y el repartidor llegó puntual con el pastel bien frío. Definitivamente mi pastelería de cabecera."</p>
-                <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
-                    <span class="font-bold text-xs text-cocoa">Fernanda Ortiz</span>
-                    <span class="text-[11px] text-emerald-700 font-semibold">Compra Verificada</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PIE DE PÁGINA CON HIPERVÍNCULOS EXTERNOS E INTERNOS                   -->
-    <!-- ===================================================================== -->
-    <footer id="contacto" class="bg-cocoa text-stone-300 pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-stone-800">
-                
-                <!-- Columna 1: Identidad -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-berry rounded-xl flex items-center justify-center text-amber-200 border border-goldLight/30">
-                            <i data-lucide="crown" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <span class="font-serif text-2xl font-bold text-white block leading-none">Dulce Encanto</span>
-                            <span class="text-[10px] uppercase tracking-widest text-goldLight">Haute Pâtisserie</span>
-                        </div>
-                    </div>
-                    <p class="text-xs text-stone-400 leading-relaxed">
-                        Taller de alta repostería artesanal. Av. Paseo de las Palmas 420, Lomas de Chapultepec. Horario: Lun - Dom de 9:00 a 21:00 hrs.
-                    </p>
-                </div>
-
-                <!-- Columna 2: Hipervínculos Internos -->
+    <div id="events-modal" class="fixed inset-0 z-50 hidden bg-cocoa/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl animate-modal my-auto">
+            <div class="p-6 sm:p-8 bg-cream border-b border-stone-200 flex justify-between items-center">
                 <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Explorar Sitio</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><a href="#inicio" class="hover:text-goldLight transition-colors flex items-center gap-2"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-berry"></i> Inicio</a></li>
-                        <li><a href="#catalogo" class="hover:text-goldLight transition-colors flex items-center gap-2"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-berry"></i> Colección de Postres</a></li>
-                        <li><a href="#experiencia" class="hover:text-goldLight transition-colors flex items-center gap-2"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-berry"></i> Ingredientes y Alérgenos</a></li>
-                        <li><button onclick="openModal('auth-modal')" class="hover:text-goldLight transition-colors flex items-center gap-2"><i data-lucide="arrow-right" class="w-3.5 h-3.5 text-berry"></i> Portal de Clientes / Pedidos</button></li>
-                    </ul>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-berry">Servicio Concierge para Celebraciones</span>
+                    <h3 class="font-serif text-3xl font-bold text-cocoa">Mesas de Postres y Pasteles de Gala</h3>
                 </div>
+                <button onclick="closeModal('events-modal')" class="p-2.5 rounded-full bg-white border border-stone-200 text-cocoa hover:bg-stone-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-2xl overflow-hidden border border-stone-200 bg-cream/50 flex flex-col justify-between">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=700&q=85" alt="Pastel de Boda" class="w-full h-44 object-cover">
+                            <div class="p-4 space-y-2">
+                                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-gold">50 - 80 Invitados</span>
+                                <h4 class="font-serif text-xl font-bold text-cocoa">Paquete Petit Celebración</h4>
+                                <p class="text-xs text-stone-600">Pastel principal de 2 pisos decorado con flores naturales + 40 petits gâteaux surtidos.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <p class="font-bold text-berry text-sm mb-2">Desde $3,450 MXN</p>
+                            <button onclick="closeModal('events-modal'); showToast('Solicitud de cotización Petit Celebración iniciada.');" class="w-full py-2.5 rounded-xl bg-cocoa text-white text-xs font-bold hover:bg-berry transition-colors">Solicitar Cotización</button>
+                        </div>
+                    </div>
 
-                <!-- Columna 3: Hipervínculos Externos -->
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Canales Oficiales</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li>
-                            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition-colors flex items-center justify-between group bg-stone-900/60 px-3.5 py-2 rounded-xl border border-stone-800">
-                                <span class="flex items-center gap-2.5"><i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i> Instagram Boutique</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition-colors flex items-center justify-between group bg-stone-900/60 px-3.5 py-2 rounded-xl border border-stone-800">
-                                <span class="flex items-center gap-2.5"><i data-lucide="facebook" class="w-4 h-4 text-blue-400"></i> Facebook Oficial</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition-colors flex items-center justify-between group bg-stone-900/60 px-3.5 py-2 rounded-xl border border-stone-800">
-                                <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i> Ubicación en Google Maps</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/525500000000" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition-colors flex items-center justify-between group bg-stone-900/60 px-3.5 py-2 rounded-xl border border-stone-800">
-                                <span class="flex items-center gap-2.5"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Concierge WhatsApp</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                    <div class="rounded-2xl overflow-hidden border-2 border-berry bg-rosePastel/15 flex flex-col justify-between">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=85" alt="Mesa de Postres Gala" class="w-full h-44 object-cover">
+                            <div class="p-4 space-y-2">
+                                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-berry text-white">100 - 150 Invitados</span>
+                                <h4 class="font-serif text-xl font-bold text-cocoa">Mesa Imperial Boutique</h4>
+                                <p class="text-xs text-stone-600">Montaje completo con bases de mármol y latón, 120 bocados de alta repostería y pastel de corte.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <p class="font-bold text-berry text-sm mb-2">Desde $6,800 MXN</p>
+                            <button onclick="closeModal('events-modal'); showToast('Solicitud de Mesa Imperial Boutique enviada.');" class="w-full py-2.5 rounded-xl bg-berry text-white text-xs font-bold hover:bg-berryDark transition-colors">Reservar Fecha</button>
+                        </div>
+                    </div>
 
-                <!-- Columna 4: Seguridad Bancaria -->
-                <div>
-                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Pagos Certificados</h4>
-                    <p class="text-xs text-stone-400 mb-4 leading-relaxed">Transacciones protegidas mediante cifrado bancario TLS 1.3. Aceptamos tarjetas nacionales e internacionales.</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <span class="px-3 py-2 rounded-xl bg-stone-900 text-xs font-bold text-center text-white border border-stone-800">VISA / MC</span>
-                        <span class="px-3 py-2 rounded-xl bg-stone-900 text-xs font-bold text-center text-white border border-stone-800">AMEX</span>
-                        <span class="px-3 py-2 rounded-xl bg-stone-900 text-xs font-bold text-center text-white border border-stone-800">SPEI 24/7</span>
-                        <span class="px-3 py-2 rounded-xl bg-stone-900 text-xs font-bold text-center text-white border border-stone-800">Efectivo</span>
+                    <div class="rounded-2xl overflow-hidden border border-stone-200 bg-cream/50 flex flex-col justify-between">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=85" alt="Regalos Corporativos" class="w-full h-44 object-cover">
+                            <div class="p-4 space-y-2">
+                                <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Corporativo / VIP</span>
+                                <h4 class="font-serif text-xl font-bold text-cocoa">Cajas de Regalo con Logo</h4>
+                                <p class="text-xs text-stone-600">Coffrets de macarons y trufas belgas con sello comestible de tu empresa o iniciales de boda.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <p class="font-bold text-berry text-sm mb-2">Desde $240 MXN / caja</p>
+                            <button onclick="closeModal('events-modal'); showToast('Catálogo corporativo listo para personalizar.');" class="w-full py-2.5 rounded-xl bg-cocoa text-white text-xs font-bold hover:bg-berry transition-colors">Cotizar Lote</button>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
-                <p>&copy; 2026 Dulce Encanto Haute Pâtisserie. Todos los derechos reservados.</p>
-                <div class="flex gap-6">
-                    <button onclick="showToast('Aviso de Privacidad Integral: Tus datos bancarios nunca se almacenan en nuestros servidores.')" class="hover:text-white transition-colors">Privacidad</button>
-                    <button onclick="showToast('Garantía de Satisfacción: Reposición inmediata en caso de daño en tránsito.')" class="hover:text-white transition-colors">Garantía de Entrega</button>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: FICHA TÉCNICA + PERSONALIZADOR DE DEDICATORIA                -->
-    <!-- ===================================================================== -->
-    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-modal my-auto">
-            <div id="detail-modal-content"></div>
         </div>
     </div>
 
@@ -489,9 +155,7 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="wishlist-items-container" class="py-4 max-h-80 overflow-y-auto space-y-3">
-                <!-- Se llena con JS -->
-            </div>
+            <div id="wishlist-items-container" class="py-4 max-h-80 overflow-y-auto space-y-3"></div>
         </div>
     </div>
 
@@ -504,7 +168,6 @@
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- Vista Login / Registro -->
             <div id="auth-form-view">
                 <div class="text-center mb-6">
                     <div class="w-12 h-12 bg-sand text-berry rounded-2xl flex items-center justify-center mx-auto mb-3 border border-amber-200/60">
@@ -538,7 +201,6 @@
                 </form>
             </div>
 
-            <!-- Vista Perfil Activo + Historial de Pedidos -->
             <div id="auth-profile-view" class="hidden space-y-5">
                 <div class="flex items-center gap-4 pb-4 border-b border-stone-100">
                     <div class="w-14 h-14 bg-berry text-white rounded-2xl flex items-center justify-center text-xl font-serif font-bold shadow-md" id="profile-avatar">U</div>
@@ -569,7 +231,6 @@
     <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-cocoa/70 backdrop-blur-sm flex items-center justify-end">
         <div class="bg-white h-full w-full max-w-lg flex flex-col shadow-2xl">
             
-            <!-- Header del Drawer -->
             <div class="p-5 sm:p-6 border-b border-stone-100 flex justify-between items-center bg-cream">
                 <div class="flex items-center gap-2.5">
                     <i data-lucide="shopping-bag" class="w-5 h-5 text-berry"></i>
@@ -580,7 +241,6 @@
                 </button>
             </div>
 
-            <!-- Barra de Progreso para Envío Gratis -->
             <div class="px-6 py-3 bg-sand/70 border-b border-stone-200/60">
                 <p id="free-shipping-text" class="text-xs font-semibold text-cocoa mb-1.5">Agrega $650 MXN para obtener envío refrigerado GRATIS</p>
                 <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
@@ -588,18 +248,15 @@
                 </div>
             </div>
 
-            <!-- PASO 1: ÍTEMS DEL CARRITO Y CUPÓN -->
             <div id="cart-step-items" class="flex-1 flex flex-col overflow-hidden">
                 <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
                 <div class="p-6 border-t border-stone-100 bg-cream space-y-4">
-                    <!-- Campo de Cupón Promocional -->
                     <div class="flex gap-2">
                         <input type="text" id="coupon-input" placeholder="Código promocional (ej. DULCE15)" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs uppercase focus:outline-none focus:border-berry">
                         <button type="button" onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-cocoa text-white text-xs font-bold hover:bg-berry transition-colors">Aplicar</button>
                     </div>
 
-                    <!-- Desglose Financiero -->
                     <div class="space-y-1.5 text-xs">
                         <div class="flex justify-between text-stone-500">
                             <span>Subtotal</span>
@@ -626,7 +283,6 @@
                 </div>
             </div>
 
-            <!-- PASO 2: PASARELA DE PAGO PROFESIONAL -->
             <div id="cart-step-payment" class="hidden flex-1 flex flex-col overflow-y-auto p-6 space-y-5">
                 <button onclick="backToCart()" class="inline-flex items-center gap-1.5 text-xs font-bold text-berry hover:underline">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Modificar productos o cupón
@@ -637,708 +293,4 @@
                     <p class="text-xs text-stone-500">Selecciona cómo deseas liquidar tu orden.</p>
                 </div>
 
-                <!-- Pestañas de Pago -->
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="selectPaymentMethod('card')" id="pay-tab-card" class="pay-method-btn p-3 rounded-2xl border-2 border-berry bg-rosePastel/30 text-center flex flex-col items-center gap-1">
-                        <i data-lucide="credit-card" class="w-5 h-5 text-berry"></i>
-                        <span class="text-xs font-bold text-cocoa">Tarjeta</span>
-                    </button>
-                    <button type="button" onclick="selectPaymentMethod('transfer')" id="pay-tab-transfer" class="pay-method-btn p-3 rounded-2xl border border-stone-200 text-center flex flex-col items-center gap-1 hover:border-berry">
-                        <i data-lucide="landmark" class="w-5 h-5 text-stone-600"></i>
-                        <span class="text-xs font-bold text-cocoa">SPEI</span>
-                    </button>
-                    <button type="button" onclick="selectPaymentMethod('cash')" id="pay-tab-cash" class="pay-method-btn p-3 rounded-2xl border border-stone-200 text-center flex flex-col items-center gap-1 hover:border-berry">
-                        <i data-lucide="banknote" class="w-5 h-5 text-stone-600"></i>
-                        <span class="text-xs font-bold text-cocoa">Contra Entrega</span>
-                    </button>
-                </div>
-
-                <form onsubmit="processPayment(event)" class="space-y-4">
-                    <!-- Datos de Envío -->
-                    <div class="space-y-2.5 pb-4 border-b border-stone-100">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Datos de Recepción</p>
-                        <input type="text" id="checkout-address" required placeholder="Calle, Número Exterior/Interior, Colonia" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                        <div class="grid grid-cols-2 gap-2">
-                            <input type="tel" required placeholder="Teléfono (10 dígitos)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                            <input type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                        </div>
-                    </div>
-
-                    <!-- Formulario Tarjeta -->
-                    <div id="payment-fields-card" class="space-y-2.5">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Tarjeta de Crédito o Débito</p>
-                        <input type="text" placeholder="Nombre del titular" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                        <input type="text" maxlength="19" placeholder="4552 •••• •••• ••••" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                        <div class="grid grid-cols-2 gap-2">
-                            <input type="text" maxlength="5" placeholder="MM/AA" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                            <input type="password" maxlength="4" placeholder="CVV" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                        </div>
-                    </div>
-
-                    <!-- Formulario SPEI -->
-                    <div id="payment-fields-transfer" class="hidden p-4 rounded-2xl bg-sand/70 border border-stone-200 text-xs space-y-1.5">
-                        <p class="font-bold text-cocoa">Transferencia Interbancaria SPEI</p>
-                        <p><span class="text-stone-500">Institución:</span> BBVA México</p>
-                        <p><span class="text-stone-500">CLABE:</span> <strong class="select-all">0121 8001 5489 2345 11</strong></p>
-                        <p><span class="text-stone-500">Beneficiario:</span> Dulce Encanto Alta Repostería S.A.</p>
-                    </div>
-
-                    <!-- Formulario Efectivo -->
-                    <div id="payment-fields-cash" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-1 text-amber-900">
-                        <p class="font-bold">Pago al Recibir (Terminal o Efectivo)</p>
-                        <p>Nuestros repartidores cuentan con terminal bancaria inalámbrica y cambio en efectivo.</p>
-                    </div>
-
-                    <button type="submit" class="w-full py-4 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800 transition-colors shadow-lg flex items-center justify-center gap-2">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span id="confirm-pay-btn-text">Confirmar Orden</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- PASO 3: COMPROBANTE DIGITAL DE COMPRA (RECIBO) -->
-            <div id="cart-step-receipt" class="hidden flex-1 flex flex-col justify-between p-6 overflow-y-auto bg-cream">
-                <div id="receipt-content" class="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm space-y-4 text-xs">
-                    <!-- Se genera dinámicamente al pagar -->
-                </div>
-                <div class="pt-4 flex gap-3">
-                    <button onclick="window.print()" class="flex-1 py-3 rounded-xl border border-cocoa text-cocoa font-bold text-xs hover:bg-sand transition-colors flex items-center justify-center gap-1.5">
-                        <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Recibo
-                    </button>
-                    <button onclick="resetAfterOrder()" class="flex-1 py-3 rounded-xl bg-cocoa text-white font-bold text-xs hover:bg-berry transition-colors">
-                        Seguir Explorando
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- LÓGICA JAVASCRIPT AVANZADA                                            -->
-    <!-- ===================================================================== -->
-    <script>
-        // 1. CATÁLOGO CON INFORMACIÓN EXPLÍCITA Y NUTRICIONAL
-        const desserts = [
-            {
-                id: 1,
-                name: "Pastel Selva Negra Imperial",
-                category: "pasteles",
-                badge: "Más Vendido",
-                price: 580,
-                portions: "10 - 12 porciones",
-                weight: "1.45 kg",
-                calories: "340 kcal / porción",
-                image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Bizcocho húmedo de cacao belga al 70%, crema chantilly natural y cerezas negras maceradas.",
-                fullDesc: "Tres capas de bizcocho esponjoso elaborado con cacao alcalino belga, humedecido con reducción artesanal de cereza negra, relleno de crema batida fresca sin grasas vegetales y coronado con virutas de chocolate amargo.",
-                ingredients: "Cacao belga 70%, harina de trigo refinada, huevo orgánico, crema de leche fresca (35% grasa), cerezas negras naturales, azúcar mascabado, vainilla de Papantla.",
-                allergens: "Contiene gluten, huevo y lácteos."
-            },
-            {
-                id: 2,
-                name: "Tarta de Frutos Rojos y Mascarpone",
-                category: "tartas",
-                badge: "Temporada",
-                price: 490,
-                portions: "8 - 10 porciones",
-                weight: "1.15 kg",
-                calories: "295 kcal / porción",
-                image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Base crujiente sablée de mantequilla francesa con crema de mascarpone y bayas frescas.",
-                fullDesc: "Base horneada al punto dorado con mantequilla pura, rellena de crema sedosa de queso mascarpone italiano y vainilla natural, decorada a mano con fresas, frambuesas, zarzamoras y arándanos.",
-                ingredients: "Queso mascarpone, mantequilla sin sal AOP, harina de trigo, fresas, frambuesas, arándanos, azúcar glass, extracto natural de vainilla.",
-                allergens: "Contiene gluten y lácteos."
-            },
-            {
-                id: 3,
-                name: "Cheesecake Vasco San Sebastián",
-                category: "pasteles",
-                badge: "Sin Gluten",
-                price: 520,
-                portions: "10 porciones",
-                weight: "1.25 kg",
-                calories: "360 kcal / porción",
-                image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Interior ultra cremoso con corteza caramelizada horneada a alta temperatura.",
-                fullDesc: "Inspirado en la tradición del País Vasco. Horneado sin base de galleta para lograr una textura fundente en el centro y una superficie tostada con notas de caramelo.",
-                ingredients: "Queso crema artesanal, crema ácida fresca, huevo orgánico, azúcar refinada, flor de sal.",
-                allergens: "Libre de gluten. Contiene huevo y lácteos."
-            },
-            {
-                id: 4,
-                name: "Coffret de 6 Macarons Parisienses",
-                category: "individuales",
-                badge: "Regalo Ideal",
-                price: 280,
-                portions: "6 piezas gourmet",
-                weight: "290 g",
-                calories: "115 kcal / pieza",
-                image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Pistache iraní tostado, frambuesa rosa, chocolate 70%, limón amarillo y caramelo salado.",
-                fullDesc: "Elaborados con harina de almendra marcona finamente tamizada y merengue francés. Crujientes por fuera y tiernos por dentro, rellenos de ganaches y compotas naturales.",
-                ingredients: "Harina de almendra, clara de huevo, azúcar glass, pistache tostado, chocolate amargo, pulpa de frambuesa, mantequilla.",
-                allergens: "Contiene frutos secos (almendra, pistache), huevo y lácteos."
-            },
-            {
-                id: 5,
-                name: "Tarta Cítrica de Limón y Merengue Suizo",
-                category: "tartas",
-                badge: "Clásico",
-                price: 450,
-                portions: "8 porciones",
-                weight: "1.05 kg",
-                calories: "310 kcal / porción",
-                image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Crema sedosa de limón amarillo Eureka coronada con merengue suizo flameado.",
-                fullDesc: "Equilibrio vibrante entre acidez y dulzor: lemon curd cocinado a baño maría con ralladura natural sobre masa sablée crujiente y merengue aireado.",
-                ingredients: "Limón amarillo, yema y clara de huevo, mantequilla pura, harina de trigo, azúcar.",
-                allergens: "Contiene gluten, huevo y lácteos."
-            },
-            {
-                id: 6,
-                name: "Dúo de Tiramisú al Espresso Italiano",
-                category: "individuales",
-                badge: "Edición Café",
-                price: 250,
-                portions: "2 copas de cristal",
-                weight: "460 g",
-                calories: "330 kcal / copa",
-                image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=85",
-                shortDesc: "Bizcochos savoiardi bañados en café espresso de altura y crema aireada de mascarpone.",
-                fullDesc: "Receta clásica italiana con café espresso recién extraído, crema de mascarpone pasteurizada y cobertura generosa de cacao puro alcalino sin azúcar.",
-                ingredients: "Queso mascarpone, café espresso 100% arábica, bizcocho savoiardi, yema de huevo, cacao puro.",
-                allergens: "Contiene gluten, huevo y lácteos."
-            }
-        ];
-
-        // 2. ESTADO GLOBAL DE LA APLICACIÓN
-        let cart = [];
-        let wishlist = [];
-        let currentCategory = 'todos';
-        let currentUser = null;
-        let userOrders = [];
-        let authMode = 'login';
-        let selectedPayment = 'card';
-        let discountApplied = false;
-
-        // 3. INICIALIZACIÓN
-        document.addEventListener('DOMContentLoaded', () => {
-            handleSearchAndFilter();
-            updateCartUI();
-            lucide.createIcons();
-        });
-
-        // 4. BÚSQUEDA, ORDENAMIENTO Y FILTRADO COMBINADO
-        function setCategory(category, btnElement) {
-            currentCategory = category;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('bg-cocoa', 'text-white');
-                btn.classList.add('bg-white', 'text-cocoa');
-            });
-            btnElement.classList.remove('bg-white', 'text-cocoa');
-            btnElement.classList.add('bg-cocoa', 'text-white');
-            handleSearchAndFilter();
-        }
-
-        function handleSearchAndFilter() {
-            const query = document.getElementById('search-input').value.toLowerCase().trim();
-            const sortBy = document.getElementById('sort-select').value;
-
-            let filtered = desserts.filter(item => {
-                const matchesCategory = currentCategory === 'todos' || item.category === currentCategory;
-                const matchesQuery = item.name.toLowerCase().includes(query) || 
-                                     item.ingredients.toLowerCase().includes(query) ||
-                                     item.shortDesc.toLowerCase().includes(query);
-                return matchesCategory && matchesQuery;
-            });
-
-            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
-            if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
-
-            renderProducts(filtered);
-        }
-
-        function renderProducts(list) {
-            const grid = document.getElementById('products-grid');
-            if (list.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-16 bg-white rounded-3xl border border-stone-200">
-                        <p class="font-serif text-2xl font-bold text-cocoa">No encontramos postres con esa búsqueda</p>
-                        <p class="text-sm text-stone-500 mt-1">Intenta buscar otro ingrediente como "chocolate", "fresa" o "mascarpone".</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = list.map(product => {
-                const isFav = wishlist.includes(product.id);
-                return `
-                <article class="bg-white rounded-[2rem] overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-64 overflow-hidden bg-sand">
-                            <img 
-                                src="${product.image}" 
-                                alt="${product.name}" 
-                                onerror="this.src='https://placehold.co/600x450/FAF7F2/881337?text=${encodeURIComponent(product.name)}'"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                            >
-                            <!-- Etiqueta Destacada -->
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cocoa/85 backdrop-blur-md text-[11px] font-bold text-amber-200 tracking-wide">
-                                ${product.badge}
-                            </span>
-                            <!-- Botón Favorito (Corazón) -->
-                            <button onclick="toggleWishlist(${product.id})" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm hover:scale-110 transition-transform ${isFav ? 'text-berry' : 'text-stone-400'}" title="Guardar en favoritos">
-                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
-                            </button>
-                            <!-- Porciones -->
-                            <span class="absolute bottom-3 left-4 px-3 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-cocoa">
-                                ${product.portions} • ${product.weight}
-                            </span>
-                        </div>
-
-                        <div class="p-6 space-y-3">
-                            <div class="flex justify-between items-start gap-3">
-                                <h3 class="font-serif text-2xl font-bold text-cocoa leading-tight">${product.name}</h3>
-                                <span class="font-bold text-lg text-berry whitespace-nowrap">$${product.price}</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-stone-600 line-clamp-2 leading-relaxed">${product.shortDesc}</p>
-                            <div class="pt-1">
-                                <span class="inline-flex items-center gap-1.5 text-[11px] text-stone-500 bg-cream border border-stone-200/80 px-2.5 py-1 rounded-lg">
-                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-gold"></i>
-                                    ${product.allergens}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex gap-2.5">
-                        <button onclick="openProductDetail(${product.id})" class="flex-1 py-3 px-4 rounded-xl border border-stone-300 text-xs font-bold text-cocoa hover:bg-sand transition-colors">
-                            Personalizar y Ficha
-                        </button>
-                        <button onclick="addToCart(${product.id})" class="flex-1 py-3 px-4 rounded-xl bg-cocoa text-white text-xs font-bold hover:bg-berry transition-colors flex items-center justify-center gap-1.5 shadow-sm">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>Agregar</span>
-                        </button>
-                    </div>
-                </article>
-            `}).join('');
-
-            lucide.createIcons();
-        }
-
-        // 5. LISTA DE DESEOS (WISHLIST)
-        function toggleWishlist(productId) {
-            const idx = wishlist.indexOf(productId);
-            const product = desserts.find(d => d.id === productId);
-            if (idx === -1) {
-                wishlist.push(productId);
-                showToast(`"${product.name}" guardado en tus favoritos.`);
-            } else {
-                wishlist.splice(idx, 1);
-                showToast(`"${product.name}" eliminado de favoritos.`);
-            }
-
-            const badge = document.getElementById('wishlist-badge');
-            badge.textContent = wishlist.length;
-            badge.classList.toggle('hidden', wishlist.length === 0);
-
-            handleSearchAndFilter();
-            renderWishlistModal();
-        }
-
-        function renderWishlistModal() {
-            const container = document.getElementById('wishlist-items-container');
-            if (wishlist.length === 0) {
-                container.innerHTML = `<p class="text-xs text-stone-500 text-center py-8">Aún no tienes postres guardados en tu lista de deseos.</p>`;
-                return;
-            }
-            container.innerHTML = wishlist.map(id => {
-                const item = desserts.find(d => d.id === id);
-                return `
-                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream border border-stone-200/70">
-                        <div class="flex items-center gap-3">
-                            <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover">
-                            <div>
-                                <p class="font-bold text-xs text-cocoa">${item.name}</p>
-                                <p class="text-xs text-berry font-bold">$${item.price} MXN</p>
-                            </div>
-                        </div>
-                        <button onclick="addToCart(${item.id}); closeModal('wishlist-modal');" class="px-3 py-1.5 rounded-lg bg-cocoa text-white text-[11px] font-bold hover:bg-berry">
-                            Añadir a Bolsa
-                        </button>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // 6. FICHA TÉCNICA + PERSONALIZACIÓN DE DEDICATORIA EN CHOCOLATE
-        function openProductDetail(id) {
-            const product = desserts.find(d => d.id === id);
-            if (!product) return;
-
-            const content = document.getElementById('detail-modal-content');
-            content.innerHTML = `
-                <div class="relative h-60 sm:h-72">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
-                    <button onclick="closeModal('detail-modal')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-cocoa flex items-center justify-center shadow-md hover:bg-white">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                    <span class="absolute bottom-4 left-6 px-3 py-1 rounded-full bg-cocoa text-amber-200 text-xs font-bold">${product.badge}</span>
-                </div>
-                <div class="p-6 sm:p-8 space-y-5">
-                    <div class="flex flex-wrap justify-between items-start gap-2">
-                        <div>
-                            <h3 class="font-serif text-3xl font-bold text-cocoa">${product.name}</h3>
-                            <p class="text-xs text-stone-500 mt-0.5">${product.portions} • Peso Neto: ${product.weight} • ${product.calories}</p>
-                        </div>
-                        <span class="text-2xl font-bold text-berry">$${product.price} MXN</span>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${product.fullDesc}</p>
-
-                    <div class="p-4 rounded-2xl bg-cream border border-stone-200/80 space-y-2 text-xs">
-                        <p class="font-bold text-cocoa uppercase tracking-wider">Ingredientes Explícitos:</p>
-                        <p class="text-stone-600">${product.ingredients}</p>
-                        <p class="text-berry font-bold pt-1">${product.allergens}</p>
-                    </div>
-
-                    <!-- Personalizador de Dedicatoria -->
-                    <div class="p-4 rounded-2xl bg-sand/60 border border-amber-200/70 space-y-2">
-                        <label class="flex items-center gap-1.5 text-xs font-bold text-cocoa">
-                            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-berry"></i>
-                            <span>Dedicatoria en placa de chocolate (Opcional - Sin costo):</span>
-                        </label>
-                        <input type="text" id="custom-dedication-input" maxlength="45" placeholder="Ej. ¡Feliz Cumpleaños Mamá! (Máx. 45 caracteres)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs focus:outline-none focus:border-berry">
-                    </div>
-
-                    <button onclick="addCustomToCart(${product.id})" class="w-full py-4 rounded-xl bg-berry text-white font-bold text-sm hover:bg-berryDark transition-colors flex items-center justify-center gap-2 shadow-lg">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        <span>Agregar a mi Bolsa — $${product.price} MXN</span>
-                    </button>
-                </div>
-            `;
-            openModal('detail-modal');
-            lucide.createIcons();
-        }
-
-        function addCustomToCart(productId) {
-            const dedication = document.getElementById('custom-dedication-input').value.trim();
-            addToCart(productId, dedication);
-            closeModal('detail-modal');
-        }
-
-        // 7. CARRITO DE COMPRAS, BARRA ENVÍO GRATIS Y CUPÓN
-        function addToCart(productId, dedication = '') {
-            const product = desserts.find(p => p.id === productId);
-            const existing = cart.find(item => item.id === productId && item.dedication === dedication);
-
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, qty: 1, dedication });
-            }
-
-            updateCartUI();
-            showToast(`"${product.name}" añadido a tu bolsa.`);
-        }
-
-        function updateQuantity(index, delta) {
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-
-        function applyCoupon() {
-            const code = document.getElementById('coupon-input').value.trim().toUpperCase();
-            if (code === 'DULCE15') {
-                discountApplied = true;
-                updateCartUI();
-                showToast('¡Cupón DULCE15 aplicado! 15% de descuento en tu subtotal.');
-            } else {
-                showToast('Código no válido. Prueba con DULCE15.');
-            }
-        }
-
-        function copyPromoCode(code) {
-            const temp = document.createElement('input');
-            temp.value = code;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(`Código "${code}" copiado al portapapeles.`);
-        }
-
-        function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const container = document.getElementById('cart-items-container');
-            const subtotalEl = document.getElementById('cart-subtotal');
-            const discountRow = document.getElementById('discount-row');
-            const discountEl = document.getElementById('cart-discount');
-            const shippingEl = document.getElementById('cart-shipping');
-            const totalEl = document.getElementById('cart-total');
-            const checkoutBtn = document.getElementById('btn-proceed-checkout');
-
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            badge.textContent = totalItems;
-
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const goal = 650;
-            const progress = Math.min((subtotal / goal) * 100, 100);
-            document.getElementById('free-shipping-bar').style.width = `${progress}%`;
-
-            if (subtotal >= goal) {
-                document.getElementById('free-shipping-text').innerHTML = `<span class="text-emerald-700 font-bold">¡Felicidades! Tienes envío refrigerado GRATIS.</span>`;
-            } else {
-                const remaining = goal - subtotal;
-                document.getElementById('free-shipping-text').textContent = `Agrega $${remaining.toFixed(0)} MXN más para envío refrigerado GRATIS`;
-            }
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
-                        <div class="w-16 h-16 rounded-full bg-sand text-berry flex items-center justify-center">
-                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
-                        </div>
-                        <p class="font-serif text-2xl font-bold text-cocoa">Tu bolsa está vacía</p>
-                        <p class="text-xs text-stone-500 max-w-xs">Explora nuestra colección de alta repostería y personaliza tu pedido.</p>
-                    </div>
-                `;
-                subtotalEl.textContent = '$0.00 MXN';
-                discountRow.classList.add('hidden');
-                shippingEl.textContent = '$0.00 MXN';
-                totalEl.textContent = '$0.00 MXN';
-                checkoutBtn.disabled = true;
-                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                lucide.createIcons();
-                return;
-            }
-
-            checkoutBtn.disabled = false;
-            checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-
-            const discountAmount = discountApplied ? subtotal * 0.15 : 0;
-            const shipping = subtotal >= goal ? 0 : 85;
-            const total = subtotal - discountAmount + shipping;
-
-            if (discountApplied) {
-                discountRow.classList.remove('hidden');
-                discountEl.textContent = `-$${discountAmount.toFixed(2)} MXN`;
-            } else {
-                discountRow.classList.add('hidden');
-            }
-
-            container.innerHTML = cart.map((item, idx) => `
-                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl border border-stone-200/80 bg-cream/60">
-                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-bold text-xs text-cocoa truncate">${item.name}</h4>
-                        ${item.dedication ? `<p class="text-[11px] text-gold italic truncate mt-0.5">"${item.dedication}"</p>` : ''}
-                        <p class="text-xs text-berry font-bold mt-1">$${(item.price * item.qty).toFixed(2)} MXN</p>
-                    </div>
-                    <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1">
-                        <button onclick="updateQuantity(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-berry font-bold">-</button>
-                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                        <button onclick="updateQuantity(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-berry font-bold">+</button>
-                    </div>
-                </div>
-            `).join('');
-
-            subtotalEl.textContent = `$${subtotal.toFixed(2)} MXN`;
-            shippingEl.textContent = shipping === 0 ? 'GRATIS' : `$${shipping.toFixed(2)} MXN`;
-            totalEl.textContent = `$${total.toFixed(2)} MXN`;
-            document.getElementById('confirm-pay-btn-text').textContent = `Confirmar y Pagar $${total.toFixed(2)} MXN`;
-
-            lucide.createIcons();
-        }
-
-        // 8. PASARELA DE PAGO Y GENERACIÓN DE RECIBO DIGITAL
-        function goToCheckout() {
-            if (cart.length === 0) return;
-            document.getElementById('cart-step-items').classList.add('hidden');
-            document.getElementById('cart-step-payment').classList.remove('hidden');
-            document.getElementById('cart-drawer-title').textContent = 'Pago Seguro';
-        }
-
-        function backToCart() {
-            document.getElementById('cart-step-payment').classList.add('hidden');
-            document.getElementById('cart-step-items').classList.remove('hidden');
-            document.getElementById('cart-drawer-title').textContent = 'Tu Bolsa Boutique';
-        }
-
-        function selectPaymentMethod(method) {
-            selectedPayment = method;
-            document.querySelectorAll('.pay-method-btn').forEach(btn => {
-                btn.classList.remove('border-2', 'border-berry', 'bg-rosePastel/30');
-                btn.classList.add('border', 'border-stone-200');
-            });
-
-            const activeBtn = document.getElementById(`pay-tab-${method}`);
-            activeBtn.classList.remove('border', 'border-stone-200');
-            activeBtn.classList.add('border-2', 'border-berry', 'bg-rosePastel/30');
-
-            ['card', 'transfer', 'cash'].forEach(m => {
-                document.getElementById(`payment-fields-${m}`).classList.toggle('hidden', m !== method);
-            });
-        }
-
-        function processPayment(event) {
-            event.preventDefault();
-            const orderId = 'DE-' + Math.floor(100000 + Math.random() * 900000);
-            const address = document.getElementById('checkout-address').value;
-            const totalText = document.getElementById('cart-total').textContent;
-            const dateStr = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
-            const methodNames = { card: 'Tarjeta Bancaria', transfer: 'Transferencia SPEI', cash: 'Pago Contra Entrega' };
-
-            // Guardar en historial del usuario
-            userOrders.unshift({ id: orderId, date: dateStr, total: totalText, itemsCount: cart.reduce((s, i) => s + i.qty, 0) });
-            renderUserOrders();
-
-            // Construir recibo digital
-            document.getElementById('receipt-content').innerHTML = `
-                <div class="text-center border-b border-dashed border-stone-300 pb-4">
-                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 mb-2">
-                        <i data-lucide="check" class="w-5 h-5"></i>
-                    </span>
-                    <h4 class="font-serif text-2xl font-bold text-cocoa">Orden Confirmada</h4>
-                    <p class="text-stone-500">Folio de Seguimiento: <strong class="text-berry">${orderId}</strong></p>
-                </div>
-                <div class="space-y-1.5 text-stone-600">
-                    <p><strong>Fecha:</strong> ${dateStr}</p>
-                    <p><strong>Método de Pago:</strong> ${methodNames[selectedPayment]}</p>
-                    <p><strong>Entrega en:</strong> ${address}</p>
-                </div>
-                <div class="border-t border-b border-stone-100 py-3 space-y-1.5">
-                    ${cart.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span class="font-semibold">$${(i.price * i.qty).toFixed(2)}</span></div>`).join('')}
-                </div>
-                <div class="flex justify-between text-sm font-bold text-cocoa pt-1">
-                    <span>Total Pagado:</span>
-                    <span class="text-berry">${totalText}</span>
-                </div>
-            `;
-
-            cart = [];
-            discountApplied = false;
-            updateCartUI();
-
-            document.getElementById('cart-step-payment').classList.add('hidden');
-            document.getElementById('cart-step-receipt').classList.remove('hidden');
-            document.getElementById('cart-drawer-title').textContent = 'Comprobante Digital';
-            lucide.createIcons();
-            showToast(`¡Orden ${orderId} procesada con éxito!`);
-        }
-
-        function resetAfterOrder() {
-            document.getElementById('cart-step-receipt').classList.add('hidden');
-            document.getElementById('cart-step-items').classList.remove('hidden');
-            document.getElementById('cart-drawer-title').textContent = 'Tu Bolsa Boutique';
-            closeModal('cart-modal');
-        }
-
-        // 9. INICIO DE SESIÓN Y PERFIL VIP
-        function switchAuthMode(mode) {
-            authMode = mode;
-            const tabLogin = document.getElementById('tab-login');
-            const tabRegister = document.getElementById('tab-register');
-            const fieldName = document.getElementById('field-name');
-            const title = document.getElementById('auth-title');
-            const submitBtn = document.getElementById('auth-submit-btn');
-
-            if (mode === 'login') {
-                tabLogin.classList.add('bg-white', 'text-cocoa', 'shadow-sm');
-                tabLogin.classList.remove('text-stone-500');
-                tabRegister.classList.remove('bg-white', 'text-cocoa', 'shadow-sm');
-                tabRegister.classList.add('text-stone-500');
-                fieldName.classList.add('hidden');
-                title.textContent = 'Acceso VIP Dulce Encanto';
-                submitBtn.textContent = 'Entrar a mi Cuenta';
-            } else {
-                tabRegister.classList.add('bg-white', 'text-cocoa', 'shadow-sm');
-                tabRegister.classList.remove('text-stone-500');
-                tabLogin.classList.remove('bg-white', 'text-cocoa', 'shadow-sm');
-                tabLogin.classList.add('text-stone-500');
-                fieldName.classList.remove('hidden');
-                title.textContent = 'Únete al Club Dulce Encanto';
-                submitBtn.textContent = 'Crear mi Cuenta VIP';
-            }
-        }
-
-        function handleAuthSubmit(event) {
-            event.preventDefault();
-            const email = document.getElementById('auth-email').value;
-            const nameInput = document.getElementById('auth-name').value;
-            const displayName = authMode === 'register' && nameInput.trim() !== '' ? nameInput.trim() : email.split('@')[0];
-
-            currentUser = { name: displayName, email };
-            document.getElementById('user-display-name').textContent = currentUser.name;
-            document.getElementById('profile-name').textContent = currentUser.name;
-            document.getElementById('profile-email').textContent = currentUser.email;
-            document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
-
-            renderUserOrders();
-            document.getElementById('auth-form-view').classList.add('hidden');
-            document.getElementById('auth-profile-view').classList.remove('hidden');
-
-            closeModal('auth-modal');
-            showToast(`Bienvenido(a) a Dulce Encanto VIP, ${currentUser.name}.`);
-        }
-
-        function renderUserOrders() {
-            const list = document.getElementById('user-orders-list');
-            if (userOrders.length === 0) return;
-            list.innerHTML = userOrders.map(o => `
-                <div class="p-3 rounded-xl bg-cream border border-stone-200 flex justify-between items-center">
-                    <div>
-                        <p class="font-bold text-cocoa">${o.id}</p>
-                        <p class="text-[11px] text-stone-500">${o.date} • ${o.itemsCount} art.</p>
-                    </div>
-                    <span class="font-bold text-berry">${o.total}</span>
-                </div>
-            `).join('');
-        }
-
-        function logoutUser() {
-            currentUser = null;
-            document.getElementById('user-display-name').textContent = 'Acceso VIP';
-            document.getElementById('auth-profile-view').classList.add('hidden');
-            document.getElementById('auth-form-view').classList.remove('hidden');
-            closeModal('auth-modal');
-            showToast('Sesión cerrada correctamente.');
-        }
-
-        // 10. MODALES Y TOASTS
-        function openModal(modalId) {
-            if (modalId === 'wishlist-modal') renderWishlistModal();
-            document.getElementById(modalId).classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            lucide.createIcons();
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'bg-cocoa text-cream px-5 py-3.5 rounded-2xl shadow-2xl text-xs font-medium flex items-center gap-3 border border-stone-700 pointer-events-auto animate-modal';
-            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-goldLight shrink-0"></span><span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(10px)';
-                toast.style.transition = 'all 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-    </script>
-</body>
-</html>
+                <div class="grid grid-cols-3 ga
